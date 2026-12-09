@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<title>Daymark — Personal task tracker</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead"><a href="./"><span aria-hidden="true">✳</span> Daymark</a><span>Personal task tracker</span></header>
+  <main>
+    <section class="intro" aria-labelledby="heading">
+      <div><p class="date" id="date"></p><h1 id="heading">Make today count.</h1></div>
+      <div class="progress-card"><strong id="progress-text">0 of 0 done</strong><progress id="progress" aria-label="Task completion" value="0" max="1"></progress></div>
+    </section>
+    <section class="board" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Your tasks</h2>
+      <form id="task-form">
+        <label for="task-input" class="sr-only">New task</label>
+        <input id="task-input" maxlength="160" placeholder="What needs doing?" required>
+        <button class="primary" type="submit"><span aria-hidden="true">+</span> Add task</button>
+      </form>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="active" aria-pressed="false">Active</button>
+          <button data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <span id="count"></span>
+      </div>
+      <ul id="tasks"></ul>
+      <p id="empty"></p>
+      <p id="status" role="status"></p>
+    </section>
+    <footer>Tasks are saved in this browser.</footer>
+  </main>
+</div>
+</body>
+</html>
